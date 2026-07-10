@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دستیار هوشمند فروشگاه</title>
+    <!-- اسکریپت رسمی تلگرام برای هماهنگی با اپلیکیشن -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        /* استفاده از رنگ‌های بومی و زنده خودِ تلگرام کاربر */
+        body {
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            margin: 0;
+            padding: 16px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header h2 {
+            margin: 0 0 8px 0;
+            font-size: 1.4rem;
+        }
+
+        .header p {
+            color: var(--tg-theme-hint-color, #707579);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        /* بخش لیست سفارشات سفارشی */
+        .section-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--tg-theme-link-color, #2481cc);
+            margin-bottom: 12px;
+            padding-right: 4px;
+        }
+
+        .order-card {
+            background-color: var(--tg-theme-secondary-bg-color, #f4f4f5);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .order-row:last-child {
+            margin-bottom: 0;
+            padding-top: 8px;
+            border-top: 1px dashed var(--tg-theme-hint-color, #ccc);
+        }
+
+        .label {
+            color: var(--tg-theme-hint-color, #707579);
+        }
+
+        .value {
+            font-weight: 500;
+        }
+
+        .badge {
+            background-color: var(--tg-theme-button-color, #2481cc);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+
+        /* دکمه اصلی پایین صفحه */
+        .action-btn {
+            background-color: var(--tg-theme-button-color, #2481cc);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            width: 100%;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>دستیار هوشمند آنلاین‌شاپ</h2>
+        <p>فاکتورهای استخراج‌شده از وویس و چت مشتریان</p>
+    </div>
+
+    <div class="section-title">آخرین سفارشات پردازش شده</div>
+
+    <!-- کارت نمونه ۱ -->
+    <div class="order-card">
+        <div class="order-row">
+            <span class="label">مشتری:</span>
+            <span class="value">امیرحسین مرادی</span>
+        </div>
+        <div class="order-row">
+            <span class="label">تلفن:</span>
+            <span class="value">09123456789</span>
+        </div>
+        <div class="order-row">
+            <span class="label">محصول:</span>
+            <span class="value">کاپشن مشکی (سایز XL)</span>
+        </div>
+        <div class="order-row">
+            <span class="label">وضعیت فیش:</span>
+            <span class="badge">تایید شده توسط AI</span>
+        </div>
+    </div>
+
+    <!-- کارت نمونه ۲ -->
+    <div class="order-card">
+        <div class="order-row">
+            <span class="label">مشتری:</span>
+            <span class="value">سارا احمدی</span>
+        </div>
+        <div class="order-row">
+            <span class="label">تلفن:</span>
+            <span class="value">09359876543</span>
+        </div>
+        <div class="order-row">
+            <span class="label">محصول:</span>
+            <span class="value">هودی کرم (سایز M)</span>
+        </div>
+        <div class="order-row">
+            <span class="label">وضعیت فیش:</span>
+            <span class="badge" style="background-color: #e53935;">مغایرت قیمت!</span>
+        </div>
+    </div>
+
+    <button class="action-btn" onclick="syncOrders()">بروزرسانی از تلگرام</button>
+
+    <script>
+        // معرفی مینی‌اپ به تلگرام
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand(); // باز شدن مینی‌اپ به صورت تمام صفحه
+
+        function syncOrders() {
+            tg.showPopup({
+                title: 'بروزرسانی',
+                message: 'داده‌ها با موفقیت همگام‌سازی شدند.',
+                buttons: [{type: 'ok'}]
+            });
+        }
+    </script>
+</body>
+</html>
